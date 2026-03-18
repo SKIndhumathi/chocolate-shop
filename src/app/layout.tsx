@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
+import { Toaster } from "react-hot-toast";
 import "./globals.css";
 
 const inter = Inter({
@@ -13,8 +14,8 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Aura Chocolates | Premium Handcrafted Chocolate",
-  description: "Experience the finest handcrafted chocolates and truffles.",
+  title: "Indhu Choco Heaven | Premium Handcrafted Chocolate",
+  description: "keep calm and eat chocolate - Experience the finest handcrafted chocolates and truffles.",
 };
 
 export default function RootLayout({
@@ -25,6 +26,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.variable} ${playfair.variable} antialiased`}>
+        <Toaster position="bottom-right" />
         {children}
       </body>
     </html>

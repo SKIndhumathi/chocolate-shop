@@ -14,7 +14,8 @@
   --color-brown: #482613;
 
   --color-cream: #FFFDD0;
-  --color-cream-light: #FFFFF0;
+  --color-cream-light: #fdf6e3;
+  --color-cream-dark: #eaddd7;
 
   --color-gold: #D4AF37;
   --color-gold-light: #F3E5AB;
@@ -27,20 +28,68 @@
   --font-serif: var(--font-playfair);
 }
 
-:root {
-  --background: #fdf8f6;
-  --foreground: #2b1408;
+html {
+  scroll-behavior: smooth;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #140802;
-    --foreground: #f2e8e5;
-  }
+:root {
+  --background: #140802; /* Deep Dark Cocoa */
+  --foreground: #fdf6e3; /* Ivory Cream */
+  --card-bg: #2b1408;
+  --card-border: #482613;
+  --accent-gold: #D4AF37;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), sans-serif;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Luxury Texture Overlay */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 9999;
+  background-image: url("https://www.transparenttextures.com/patterns/carbon-fibre.png");
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA8C2C 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-gold-gradient {
+  background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA8C2C 100%);
+}
+
+.glass-dark {
+  background: rgba(43, 20, 8, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 55, 0.1);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #140802;
+}
+::-webkit-scrollbar-thumb {
+  background: #482613;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D4AF37;
 }
